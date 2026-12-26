@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: stellar/stellar-cli@v30.0.1
+      # rust-toolchain.toml pins the compiler, its components and the wasm target.
+      - run: rustup show
+      - run: cargo fmt --all --check
+        working-directory: contracts
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: contracts
+      # Rebuild the wasm from source, so the tests run against what this commit builds.
+      - run: npm run contracts:build
+      - run: cargo test --locked
+        working-directory: contracts
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  # The whole product in a real browser, on Stellar testnet, against the published contract.
+  testnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [contracts, app]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results

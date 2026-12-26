@@ -1,0 +1,92 @@
+{
+  "network": "stellar:testnet",
+  "contract": "CDOJIS6ZIIVYZBDE6FTYOMUYYE7P5W2I6G5PDVPQGI2IW7GPIPVJ5OTR",
+  "testDollar": "CC63XVZ6FUKOCDUPOUSHFQVGF5Z64777WMIXA7U642K5PO3XEPPRYDOE",
+  "contractWasmSha256": "cd2aacdb11ce0d0ddf21617efab9a5a44a68deee716e810077ecb5bf9d164df0",
+  "depositSlotWasmSha256": "8f43cfdc9a63d5fffd39c86fe2bc566d392f9d53b976df49b394259052ff0858",
+  "deployedAt": "2026-12-26T17:16:12.997Z",
+  "inboxes": {
+    "settled": "GA2OBAG4BYWMCWEYOGSWB5MTHPINV4NW7RO3XVSQHHCNVGZAFEZGWE65",
+    "unanswered": "GCJTX3T6SG7PAHW2MLTRBG4Z3JLLU2AKM4DDV4EHREFFETSWEMM5DGBK",
+    "fourteenDays": "GAHNA7EPMEGWREI4MSGCUZHJKZF7QF2JIIE32AEOTIAGMV4MPWM2N4PG"
+  },
+  "reports": {
+    "honest": "7ed2d1ee29282639eec8c557ca3122094dfa4568e28817e67ae5175e25cc7baa",
+    "spam": "539491468ce677e2e40c81188cebc6bc9e7b916fd487fb6ffcf79e6efca1b109",
+    "unanswered": "c3a49ab882a381f82f05d3e18ed700ca1d839f789a808c6ae8fb1b423a5558f4",
+    "waiting": {
+      "id": "3a0d655ec88bde3695558d05f2acdb1fffcdb4fbafe2bc74fe6be943d4cb4b03",
+      "deadline": "2027-01-09T17:16:10.000Z"
+    }
+  },
+  "transactions": [
+    {
+      "step": "upload deposit-slot code",
+      "tx": "12377f4ade1f5eb2aad75fbee3ce6f77ca2b48e44fef6d9735cc0a5f83769881"
+    },
+    {
+      "step": "upload inbox code",
+      "tx": "10bb6569cbfc32495a3b4174b39290e129b0e4ea61d1f40872682e524ed92389"
+    },
+    {
+      "step": "deploy inbox contract",
+      "tx": "440712edd6b30889cfaebd15107a9db3e48ddd9c4f602e4aae17f017fbd1a8d8"
+    },
+    {
+      "step": "keep code and contract alive for 120 days",
+      "tx": "c0a5f44ed267f08fdda542d2bdb6fbc7540a8ccb248a2c6b3c6f2944ad9a6177"
+    },
+    {
+      "step": "open an inbox (600 s demo clock)",
+      "tx": "998bdb75888cc7d6c79f76633714cc958575edb9ee596ebc96d9542efaaae1dd"
+    },
+    {
+      "step": "honest report: x402 payment of $1 to the report's deposit address",
+      "tx": "362c9bcb79346d13c6a33761f0035628f899cef748ca0ec0f2fa76f8ab222dd6"
+    },
+    {
+      "step": "honest report: filed into escrow",
+      "tx": "5461565ceb597dd8171e9a5864b06715105ffbfd154e9c956d7498ac3406d37c"
+    },
+    {
+      "step": "spam report: x402 payment of $1 to the report's deposit address",
+      "tx": "ae918c4babfc14e2dda4694a8580adba16f53270283e8e042e3ecd01520f1a6b"
+    },
+    {
+      "step": "spam report: filed into escrow",
+      "tx": "4e78e61e118842a6e0b01f89a8ade31c86eaa62ecba85e9c05de396483d19614"
+    },
+    {
+      "step": "settle both: $1 back to the reporter, $1 to the maintainer",
+      "tx": "376065fb0f52ff8543bf83a6a6f832f1d88ae646e2e6abfc5ccf2a4abedd07af"
+    },
+    {
+      "step": "open an inbox (60 s demo clock)",
+      "tx": "012249c5b5fa548530a97b0320c2e3936257ae4d598e4baeeb414f7d4952ad4a"
+    },
+    {
+      "step": "ignored report: x402 payment of $1 to the report's deposit address",
+      "tx": "4282b66886c5d74e23499da1115c7c3a437084b21f19a39e064d253402163d00"
+    },
+    {
+      "step": "ignored report: filed into escrow",
+      "tx": "cd2e85893df33cda5e957ef32c4a67555c563d9ad8c3d85cba765d67df4e474f"
+    },
+    {
+      "step": "the keeper sends the unanswered deposit back",
+      "tx": "41b5bcecf523954852f0c87ce96747c029f5b6de83957d8ad95c62a78299ff2c"
+    },
+    {
+      "step": "open an inbox (default: 14 days)",
+      "tx": "41b0f4ddf47273eae37e0e1ab753ddc70b5b3c6aa2ff752bca50ca8c45628074"
+    },
+    {
+      "step": "waiting report: x402 payment of $1 to the report's deposit address",
+      "tx": "6d50f1644b1b3def0e6705075a921a588bc946a17f0ed7d75cfdcc374e3f5011"
+    },
+    {
+      "step": "waiting report: filed into escrow",
+      "tx": "26285745a196f4d40fde7d890223220f575616d7f2fa3ffe429ba03f4a70e87d"
+    }
+  ]
+}
