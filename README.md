@@ -3,7 +3,7 @@
 **Sending a bug report costs a small deposit. It comes back if the report was honest, and goes to
 the maintainer if it was spam.**
 
-<!-- DEMO_VIDEO -->
+https://github.com/user-attachments/assets/e3f6b94b-7ffd-48a6-be9a-cbcc893215cd
 
 A report address answers `402 Payment Required`. The deposit is paid with x402 on Stellar testnet
 and held by a Soroban contract. The maintainer settles a batch of reports in one transaction. If
